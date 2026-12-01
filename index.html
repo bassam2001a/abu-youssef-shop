@@ -44,9 +44,28 @@ h2::after{content:"";display:block;width:54px;height:4px;background:var(--gold);
 .visit{background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 footer{background:var(--brown);color:#d8c8b8;text-align:center;padding:20px;font-size:.85rem}
 @media(min-width:700px){.cats{grid-template-columns:1fr 1fr}.why{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:2.8rem}}
+
+.cat{cursor:pointer;position:relative}.cat:active{transform:scale(.98)}
+.cat .go{margin-inline-start:auto;font-size:.85rem;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.demo{background:#fff3cd;color:#6b4e00;text-align:center;padding:8px 12px;font-size:.85rem;font-weight:600}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--cream);overflow:auto;transform:translateY(100%);transition:transform .3s;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sh{position:sticky;top:0;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--brown)}
+.sheet.c1 .sh{background:#1f4d7a}.sheet.c2 .sh{background:#d9731f}.sheet.c3 .sh{background:#2f7d5b}.sheet.c4 .sh{background:#8a2f4a}
+.sh h3{font-size:1.3rem}.sh button{background:rgba(255,255,255,.25);border:0;color:#fff;font:inherit;font-weight:700;padding:6px 16px;border-radius:999px}
+.sb{padding:14px 16px 40px;max-width:1000px;margin:auto}
+.note{background:#fff3cd;color:#6b4e00;border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:14px}
+.plist{display:grid;grid-template-columns:1fr;gap:12px}
+.prod{display:flex;gap:14px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.pimg{width:96px;min-height:96px;border-radius:12px;background:#efe3d0;color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none}
+.pimg small{font-size:.65rem;color:#8a7360}
+.pi h4{font-size:1.05rem;color:var(--brown)}.pi p{font-size:.85rem;color:#6b5648}
+.tag{display:inline-block;margin-top:6px;background:#fff3cd;color:#6b4e00;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px dashed #d9b44a}
+@media(min-width:700px){.plist{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+<div class="demo">نسخة تجريبية: كل المنتجات المعروضة عينات للتجربة فقط وليست مخزونًا أو أسعارًا حقيقية</div>
 <header><b>أبو يوسف</b>
 <nav><a href="#cats">الأقسام</a><a href="#why">ليه إحنا</a><a href="#visit">زورنا</a></nav></header>
 <div class="hero">
@@ -58,10 +77,10 @@ footer{background:var(--brown);color:#d8c8b8;text-align:center;padding:20px;font
 <h2>أقسامنا</h2>
 <p class="sub">اختار القسم اللي يناسبك.</p>
 <div class="cats">
-<div class="cat c1"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40c0-8 4-14 10-14l8 6c4 3 10 2 14 4l16 4c3 1 4 3 4 6v4H6z"/><path d="M6 50h56"/></svg></div><div><h3>شبابي</h3><p>كوتشيات وأحذية كاجوال وكلاسيك للشباب.</p></div></div>
-<div class="cat c2"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42c0-6 3-10 8-10l6 4c3 2 8 2 11 3l11 3c2 1 3 2 3 5v3H10z"/><path d="M10 51h44"/><circle cx="24" cy="24" r="3"/></svg></div><div><h3>أطفال</h3><p>أحذية خفيفة ومريحة للأطفال.</p></div></div>
-<div class="cat c3"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="34" rx="12" ry="24"/><path d="M22 28c4-8 16-8 20 0"/></svg></div><div><h3>شباشب</h3><p>شباشب مريحة للبيت والخروج.</p></div></div>
-<div class="cat c4"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="44" height="32" rx="6"/><path d="M22 22v-4a10 10 0 0 1 20 0v4"/></svg></div><div><h3>شنط</h3><p>شنط للاستخدام اليومي.</p></div></div>
+<div class="cat c1" data-k="c1" tabindex="0" role="button"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40c0-8 4-14 10-14l8 6c4 3 10 2 14 4l16 4c3 1 4 3 4 6v4H6z"/><path d="M6 50h56"/></svg></div><div><h3>شبابي</h3><p>كوتشيات وأحذية كاجوال وكلاسيك للشباب.</p></div><span class="go">شوف المنتجات ‹</span></div>
+<div class="cat c2" data-k="c2" tabindex="0" role="button"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42c0-6 3-10 8-10l6 4c3 2 8 2 11 3l11 3c2 1 3 2 3 5v3H10z"/><path d="M10 51h44"/><circle cx="24" cy="24" r="3"/></svg></div><div><h3>أطفال</h3><p>أحذية خفيفة ومريحة للأطفال.</p></div><span class="go">شوف المنتجات ‹</span></div>
+<div class="cat c3" data-k="c3" tabindex="0" role="button"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="34" rx="12" ry="24"/><path d="M22 28c4-8 16-8 20 0"/></svg></div><div><h3>شباشب</h3><p>شباشب مريحة للبيت والخروج.</p></div><span class="go">شوف المنتجات ‹</span></div>
+<div class="cat c4" data-k="c4" tabindex="0" role="button"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="44" height="32" rx="6"/><path d="M22 22v-4a10 10 0 0 1 20 0v4"/></svg></div><div><h3>شنط</h3><p>شنط للاستخدام اليومي.</p></div><span class="go">شوف المنتجات ‹</span></div>
 </div></section>
 <section id="why">
 <h2>ليه أبو يوسف؟</h2>
@@ -77,4 +96,15 @@ footer{background:var(--brown);color:#d8c8b8;text-align:center;padding:20px;font
 <p class="sub">تعالى شوف التشكيلة بنفسك واختار المقاس المناسب.</p>
 <span class="btn">أهلاً بيك في المحل</span></div></section>
 <footer>© أبو يوسف للأحذية والشنط · نسخة تجريبية</footer>
+<div class="sheet" id="sheet"><div class="sh"><h3 id="ptitle"></h3><button id="pclose">رجوع ✕</button></div><div class="sb"><div class="note">منتجات تجريبية لعرض الفكرة فقط. الأسماء والمقاسات والألوان والصور مجرد أمثلة، ولا توجد أسعار.</div><div class="plist" id="plist"></div></div></div>
+<script>const DATA={"c1": ["شبابي", [["كوتشي رياضي أسود", "مقاسات 40 - 45", "أسود / أبيض"], ["كوتشي كاجوال أبيض", "مقاسات 39 - 44", "أبيض"], ["حذاء كلاسيك جلد", "مقاسات 40 - 45", "بني / أسود"], ["بوت شبابي", "مقاسات 40 - 44", "جملي"], ["كوتشي ستريت", "مقاسات 40 - 45", "رمادي"]]], "c2": ["أطفال", [["كوتشي أطفال بإضاءة", "مقاسات 24 - 35", "أزرق"], ["حذاء مدرسي أسود", "مقاسات 28 - 38", "أسود"], ["صندل أطفال", "مقاسات 22 - 33", "أحمر"], ["كوتشي أطفال ملون", "مقاسات 25 - 36", "ألوان متعددة"], ["بوت أطفال شتوي", "مقاسات 26 - 34", "بني"]]], "c3": ["شباشب", [["شبشب بلاستيك مريح", "مقاسات 36 - 45", "أسود / رمادي"], ["شبشب جلد طبيعي", "مقاسات 39 - 45", "بني"], ["شبشب إصبع", "مقاسات 36 - 44", "كحلي"], ["شبشب بيت بفرو", "مقاسات 36 - 42", "بيج"], ["شبشب حريمي مزخرف", "مقاسات 36 - 41", "ذهبي"]]], "c4": ["شنط", [["شنطة ضهر مدرسية", "حجم كبير", "أزرق / أسود"], ["شنطة كتف يومية", "حجم وسط", "بني"], ["شنطة لاب توب", "حتى 15.6 بوصة", "رمادي"], ["شنطة سفر صغيرة", "حجم وسط", "كحلي"], ["شنطة يد حريمي", "حجم وسط", "بيج"]]]};
+const sheet=document.getElementById('sheet'),list=document.getElementById('plist'),tt=document.getElementById('ptitle');
+const ICON='<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40c0-8 4-14 10-14l8 6c4 3 10 2 14 4l16 4c3 1 4 3 4 6v4H6z"/><path d="M6 50h56"/></svg>';
+function openCat(k){const d=DATA[k];tt.textContent=d[0];sheet.className='sheet open '+k;
+list.innerHTML=d[1].map((p,i)=>'<div class="prod"><div class="pimg">'+ICON+'<small>صورة تجريبية</small></div><div class="pi"><h4>'+p[0]+'</h4><p>'+p[1]+'</p><p>'+p[2]+'</p><span class="tag">عينة تجريبية</span></div></div>').join('');
+document.body.style.overflow='hidden';sheet.scrollTop=0}
+function closeCat(){sheet.className='sheet';document.body.style.overflow=''}
+document.querySelectorAll('.cat').forEach(el=>{el.addEventListener('click',()=>openCat(el.dataset.k));el.addEventListener('keydown',e=>{if(e.key==='Enter')openCat(el.dataset.k)})});
+document.getElementById('pclose').onclick=closeCat;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCat()});</script>
 </body></html>
